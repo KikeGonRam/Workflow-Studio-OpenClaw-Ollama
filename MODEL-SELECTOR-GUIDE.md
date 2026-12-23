@@ -1,11 +1,9 @@
-# 🤖 Model Selector Guide - OpenClaw + Ollama Studio
+# Model Selector Guide - OpenClaw + Ollama Studio
 
 ## Overview
 El modelo selector permite cambiar dinámicamente entre modelos de Ollama disponibles sin reiniciar la aplicación. La selección actual se mantiene en memoria y se utiliza para todas las generaciones de estrategias.
 
-## Features Implementados ✅
-
-### 1. **GET /api/models** - List Available Models
+## Features Implementados ### 1. **GET /api/models** - List Available Models
 Obtiene la lista de modelos disponibles en Ollama con información adicional.
 
 **Endpoint:**
@@ -103,11 +101,11 @@ Content-Type: application/json
 **Location:** `Settings` tab → "Modelos IA" section
 
 **Features:**
-- 📋 Lista de todos los modelos disponibles
-- 📊 Muestra tamaño en GB
-- ⭐ Indicador visual del modelo actual
-- ⚙️ Botón para cambiar modelo
-- 🔄 Auto-refresh de disponibilidad
+- Lista de todos los modelos disponibles
+- Muestra tamaño en GB
+- Indicador visual del modelo actual
+- Botón para cambiar modelo
+- Auto-refresh de disponibilidad
 
 **Component:** `frontend/src/SettingsView.jsx` (lines ~175-220)
 
@@ -170,15 +168,15 @@ app.post("/api/config/model", async (req, res) => {
 app.post("/api/ai/strategy", async (req, res) => {
   const { challenge, audience, tone, model } = req.body;
   const selectedModel = model || CURRENT_MODEL;  // Model selector support
-  
+
   // Generate with selected model
   const content = await generateStrategy(
-    challenge, 
-    audience, 
-    tone, 
+    challenge,
+    audience,
+    tone,
     selectedModel  // Pass model param
   );
-  
+
   // Return with model info
   res.json({
     ok: true,
@@ -198,8 +196,8 @@ app.post("/api/ai/strategy", async (req, res) => {
 When a model is switched, all connected clients receive:
 
 ```javascript
-io.emit("model:changed", { 
-  model: CURRENT_MODEL 
+io.emit("model:changed", {
+  model: CURRENT_MODEL
 });
 ```
 
@@ -239,12 +237,12 @@ curl -X POST http://localhost:8080/api/ai/strategy \
 
 ## Performance Considerations
 
-⚠️ **Model Loading Times:**
+**Model Loading Times:**
 - Small models (qwen2.5:0.5b): ~2-5 seconds to load
 - Medium models (llama3.2): ~10-15 seconds
 - Generation time depends on model complexity and prompt length
 
-💡 **Optimization Tips:**
+**Optimization Tips:**
 - Pre-load models in Ollama before switching
 - Implement loading indicators for long operations
 - Consider caching strategy outputs for same inputs
@@ -268,7 +266,7 @@ curl -X POST http://localhost:8080/api/ai/strategy \
 
 ### Model Not Found Error
 **Error:** `"Model not found in Ollama"`
-**Solution:** 
+**Solution:**
 1. Run `ollama list` to see available models
 2. If model is missing, install with: `ollama pull model-name`
 3. Restart backend or wait for model to download
@@ -309,7 +307,7 @@ frontend/src/SettingsView.jsx
 - **Release:** v2.5.0 - Multi-Model Support
 - **Date:** 2026-05-07
 - **Commit:** 7abdc57 (GitHub)
-- **Status:** ✅ Production Ready
+- **Status:** Production Ready
 
 ---
 

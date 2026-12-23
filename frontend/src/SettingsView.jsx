@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Icon } from "./Icon";
 
 const THEMES = {
   dark: {
@@ -117,7 +118,7 @@ export function SettingsView() {
         setLoadingModels(false);
       }
     };
-    loadModels();
+    void loadModels();
   }, []);
 
   // Apply theme
@@ -165,7 +166,10 @@ export function SettingsView() {
 
   return (
     <div className="settings-view">
-      <h2>⚙️ Configuración</h2>
+      <h2>
+        <Icon name="settings" />
+        Configuración
+      </h2>
 
       <section className="settings-section">
         <h3>Temas</h3>
@@ -203,7 +207,10 @@ export function SettingsView() {
       </section>
 
       <section className="settings-section">
-        <h3>🤖 Modelos de IA</h3>
+        <h3>
+          <Icon name="cpu" />
+          Modelos de IA
+        </h3>
         <p style={{ marginBottom: "1rem", color: "var(--text-secondary)" }}>
           Selecciona el modelo Ollama para generar estrategias
         </p>

@@ -4,6 +4,7 @@ import { HistoryView } from "./HistoryView";
 import { StatsView } from "./StatsView";
 import { SettingsView } from "./SettingsView";
 import { useWebSocket } from "./hooks.js";
+import { Icon, StatusDot } from "./Icon";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "/api";
 
@@ -24,30 +25,33 @@ function DashboardTab() {
   const [loading, setLoading] = useState(false);
   const [strategy, setStrategy] = useState("");
   const [error, setError] = useState("");
-  const [status, setStatus] = useState(null);
+  // Error de la verificación de integraciones (se muestra en su propia tarjeta).
+  const [statusError, setStatusError] = useState("");
+  // Resultado de la última verificación manual; si no hay, se usa el estado del WebSocket.
+  const [manualStatus, setManualStatus] = useState(null);
 
   const { status: wsStatus, isConnected } = useWebSocket();
+  const status = manualStatus ?? wsStatus;
 
-  useEffect(() => {
-    if (wsStatus) setStatus(wsStatus);
-  }, [wsStatus]);
-
-  const statusSummary = (() => {
-    if (!status) return "Aún no verificado";
-    const ollamaStatus = status.ollama?.online ? "🟢 Ollama" : "🔴 Ollama";
-    const openclawStatus = status.openclaw?.online ? "🟢 OpenClaw" : "🔴 OpenClaw";
-    return `${ollamaStatus} · ${openclawStatus}`;
-  })();
+  const statusSummary = !status ? (
+    "Aún no verificado"
+  ) : (
+    <>
+      <StatusDot ok={!!status.ollama?.online} label="Ollama" />
+      Ollama · <StatusDot ok={!!status.openclaw?.online} label="OpenClaw" />
+      OpenClaw
+    </>
+  );
 
   const checkIntegrations = async () => {
-    setError("");
+    setStatusError("");
     try {
       const res = await fetch(`${API_BASE}/integrations/status`);
       if (!res.ok) throw new Error("Error verificando integraciones");
       const data = await res.json();
-      setStatus(data);
+      setManualStatus(data);
     } catch (e) {
-      setError(`No se pudo consultar integraciones: ${e.message}`);
+      setStatusError(`No se pudo consultar integraciones: ${e.message}`);
     }
   };
 
@@ -65,7 +69,8 @@ function DashboardTab() {
       if (!res.ok || !data.ok) {
         throw new Error(data.error || "Error desconocido");
       }
-      setStrategy(data.content);
+      // La API responde { ok, data: { content, ... } }
+      setStrategy(data.data.content);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -76,7 +81,10 @@ function DashboardTab() {
   return (
     <>
       <header className="hero">
-        <span className="badge">✨ OpenClaw + Ollama + Workflow Studio</span>
+        <span className="badge">
+          <Icon name="sparkles" />
+          OpenClaw + Ollama + Workflow Studio
+        </span>
         <h1>Professional AI Studio</h1>
         <p>
           Fullstack dockerizado para estrategia de negocio, automatizaciones y
@@ -85,14 +93,18 @@ function DashboardTab() {
         </p>
         {isConnected && (
           <span className="badge" style={{ marginLeft: "1rem" }}>
-            🔌 WebSocket conectado
+            <Icon name="plug" />
+            WebSocket conectado
           </span>
         )}
       </header>
 
       <section className="grid">
         <article className="card">
-          <h2>🔌 Integraciones en tiempo real</h2>
+          <h2>
+            <Icon name="plug" />
+            Integraciones en tiempo real
+          </h2>
           <p style={{ marginBottom: "1rem" }}>{statusSummary}</p>
           <button onClick={checkIntegrations} type="button">
             {status ? "Actualizar estado" : "Verificar estado"}
@@ -114,31 +126,47 @@ function DashboardTab() {
               </p>
             </div>
           )}
-          {error && <p className="error">{error}</p>}
+          {statusError && <p className="error">{statusError}</p>}
         </article>
 
         <article className="card">
-          <h2>⚡ Capacidades del stack</h2>
+          <h2>
+            <Icon name="zap" />
+            Capacidades del stack
+          </h2>
           <ul>
-            <li>✓ Generación de estrategias con IA local</li>
-            <li>✓ Historial con búsqueda y filtros</li>
-            <li>✓ Gráficos de estadísticas (30 días)</li>
-            <li>✓ Exportar a PDF y JSON</li>
-            <li>✓ 6 temas personalizables</li>
-            <li>✓ WebSocket en tiempo real</li>
+            {[
+              "Generación de estrategias con IA local",
+              "Historial con búsqueda y paginación",
+              "Gráficos de estadísticas (30 días)",
+              "Exportar a PDF y JSON",
+              "6 temas personalizables",
+              "WebSocket en tiempo real",
+            ].map((item) => (
+              <li key={item}>
+                <Icon name="check" />
+                {item}
+              </li>
+            ))}
           </ul>
         </article>
       </section>
 
       <section className="card strategy">
-        <h2>🎯 Generador de estrategia IA</h2>
+        <h2>
+          <Icon name="target" />
+          Generador de estrategia IA
+        </h2>
         <p style={{ marginBottom: "1.5rem", fontSize: "0.95rem" }}>
           Describe tu reto, audiencia y tono. La IA generará una estrategia
           personalizada.
         </p>
         <form onSubmit={generateStrategy}>
           <label>
-            <span>📝 Reto de negocio</span>
+            <span>
+              <Icon name="edit" />
+              Reto de negocio
+            </span>
             <textarea
               value={challenge}
               onChange={(e) => setChallenge(e.target.value)}
@@ -148,7 +176,10 @@ function DashboardTab() {
           </label>
           <div className="row">
             <label>
-              <span>👥 Audiencia objetivo</span>
+              <span>
+                <Icon name="users" />
+                Audiencia objetivo
+              </span>
               <input
                 type="text"
                 value={audience}
@@ -158,7 +189,10 @@ function DashboardTab() {
               />
             </label>
             <label>
-              <span>🎙️ Tono de comunicación</span>
+              <span>
+                <Icon name="mic" />
+                Tono de comunicación
+              </span>
               <select value={tone} onChange={(e) => setTone(e.target.value)}>
                 <option value="ejecutivo">Ejecutivo / Profesional</option>
                 <option value="tecnico">Técnico / Especializado</option>
@@ -168,14 +202,27 @@ function DashboardTab() {
             </label>
           </div>
           <button type="submit" disabled={loading}>
-            {loading ? "Generando estrategia..." : "🚀 Generar propuesta"}
+            {loading ? (
+              "Generando estrategia..."
+            ) : (
+              <>
+                <Icon name="send" />
+                Generar propuesta
+              </>
+            )}
           </button>
         </form>
-        {error && <p className="error">⚠️ {error}</p>}
+        {error && (
+          <p className="error">
+            <Icon name="alert" />
+            {error}
+          </p>
+        )}
         {strategy && (
           <div>
             <h3 style={{ marginTop: "1.5rem", marginBottom: "0.5rem" }}>
-              📊 Propuesta generada
+              <Icon name="chart" />
+              Propuesta generada
             </h3>
             <pre className="output" aria-label="Propuesta IA">
               {strategy}
@@ -237,9 +284,11 @@ function App() {
       <button
         className="theme-toggle"
         onClick={toggleTheme}
-        title="Toggle theme"
+        title="Cambiar tema"
+        aria-label="Cambiar tema"
       >
-        {theme === "dark" ? "☀️" : "🌙"}
+        <Icon name={theme === "dark" ? "sun" : "moon"} />
+
       </button>
 
       <main className="page">

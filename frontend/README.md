@@ -1,16 +1,27 @@
-# React + Vite
+# Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interfaz de Workflow Studio: React 19 + Vite. En producción la sirve nginx, que además reenvía
+`/api/` y `/socket.io/` al backend (ver `nginx.conf`).
 
-Currently, two official plugins are available:
+## Estructura
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Archivo | Para qué sirve |
+| --- | --- |
+| `src/App.jsx` | Pestañas, tema claro/oscuro, verificación de integraciones y generador de estrategias |
+| `src/HistoryView.jsx` | Historial paginado con búsqueda, exportación (PDF/JSON), copiar y borrar |
+| `src/StatsView.jsx` | Gráficos (Chart.js) de uso por audiencia, tono y últimos 30 días |
+| `src/SettingsView.jsx` | Selector de tema y de modelo de Ollama |
+| `src/hooks.js` | Cliente Socket.IO (`useWebSocket`) y utilidades de exportación |
+| `src/Icon.jsx` | Iconos SVG en línea y punto de estado |
 
-## React Compiler
+## Comandos
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm ci           # instalar dependencias
+npm run dev      # servidor de desarrollo (necesita el backend en el mismo origen o un proxy)
+npm run lint     # ESLint
+npm test         # Vitest con cobertura
+npm run build    # compilación de producción en dist/
+```
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Variable opcional: `VITE_API_BASE_URL` (por defecto `/api`).
