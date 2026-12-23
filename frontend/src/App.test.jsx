@@ -53,8 +53,8 @@ describe("App", () => {
       isConnected: true,
     };
     render(<App />);
-    expect(screen.getByRole("img", { name: "Ollama: conectado" })).toBeTruthy();
-    expect(screen.getByRole("img", { name: "OpenClaw: sin conexión" })).toBeTruthy();
+    expect(screen.getByText("Ollama: conectado")).toBeTruthy();
+    expect(screen.getByText("OpenClaw: sin conexión")).toBeTruthy();
     expect(screen.getByText("timeout")).toBeTruthy();
     expect(screen.getByText(/WebSocket conectado/)).toBeTruthy();
   });

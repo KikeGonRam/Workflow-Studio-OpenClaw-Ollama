@@ -32,8 +32,6 @@ const PATHS = {
 export function StatusDot({ ok, label }) {
   return (
     <span
-      role="img"
-      aria-label={`${label}: ${ok ? "conectado" : "sin conexión"}`}
       style={{
         display: "inline-block",
         width: "0.6em",
@@ -42,7 +40,21 @@ export function StatusDot({ ok, label }) {
         background: ok ? "#22c55e" : "#ef4444",
         marginRight: "0.4em",
       }}
-    />
+    >
+      {/* Texto solo para lectores de pantalla */}
+      <span
+        style={{
+          position: "absolute",
+          width: 1,
+          height: 1,
+          overflow: "hidden",
+          clip: "rect(0 0 0 0)",
+          whiteSpace: "nowrap",
+        }}
+      >
+        {`${label}: ${ok ? "conectado" : "sin conexión"}`}
+      </span>
+    </span>
   );
 }
 
@@ -60,11 +72,10 @@ export function Icon({ name, size = "1em", title, className = "icon" }) {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      role={title ? "img" : undefined}
-      aria-label={title}
       aria-hidden={title ? undefined : true}
       style={{ verticalAlign: "-0.125em", marginRight: "0.35em", flexShrink: 0 }}
     >
+      {title && <title>{title}</title>}
       <path d={d} />
     </svg>
   );

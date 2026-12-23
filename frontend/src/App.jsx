@@ -28,7 +28,7 @@ function DashboardTab() {
   // Error de la verificación de integraciones (se muestra en su propia tarjeta).
   const [statusError, setStatusError] = useState("");
   // Resultado de la última verificación manual; si no hay, se usa el estado del WebSocket.
-  const [manualStatus, setStatus] = useState(null);
+  const [manualStatus, setManualStatus] = useState(null);
 
   const { status: wsStatus, isConnected } = useWebSocket();
   const status = manualStatus ?? wsStatus;
@@ -49,7 +49,7 @@ function DashboardTab() {
       const res = await fetch(`${API_BASE}/integrations/status`);
       if (!res.ok) throw new Error("Error verificando integraciones");
       const data = await res.json();
-      setStatus(data);
+      setManualStatus(data);
     } catch (e) {
       setStatusError(`No se pudo consultar integraciones: ${e.message}`);
     }

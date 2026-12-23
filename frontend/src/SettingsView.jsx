@@ -118,7 +118,7 @@ export function SettingsView() {
         setLoadingModels(false);
       }
     };
-    loadModels();
+    void loadModels();
   }, []);
 
   // Apply theme

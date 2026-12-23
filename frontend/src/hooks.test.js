@@ -101,7 +101,7 @@ describe("exportJSON", () => {
 
 describe("copyToClipboard", () => {
   it("escribe el texto en el portapapeles", () => {
-    const writeText = vi.fn();
+    const writeText = vi.fn().mockResolvedValue();
     Object.assign(navigator, { clipboard: { writeText } });
     copyToClipboard("hola");
     expect(writeText).toHaveBeenCalledWith("hola");

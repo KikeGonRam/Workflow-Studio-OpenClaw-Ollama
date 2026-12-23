@@ -96,5 +96,7 @@ export function exportJSON(strategy) {
 
 // Copy to clipboard
 export function copyToClipboard(text) {
-  navigator.clipboard.writeText(text);
+  navigator.clipboard
+    .writeText(text)
+    .catch((err) => console.error("No se pudo copiar:", err));
 }

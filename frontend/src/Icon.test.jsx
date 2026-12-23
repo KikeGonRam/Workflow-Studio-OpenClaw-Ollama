@@ -20,15 +20,16 @@ describe("Icon", () => {
     const { container, rerender } = render(<Icon name="check" />);
     expect(container.querySelector("svg").getAttribute("aria-hidden")).toBe("true");
     rerender(<Icon name="check" title="Listo" />);
-    expect(screen.getByRole("img", { name: "Listo" })).toBeTruthy();
+    expect(container.querySelector("svg title").textContent).toBe("Listo");
+    expect(container.querySelector("svg").hasAttribute("aria-hidden")).toBe(false);
   });
 });
 
 describe("StatusDot", () => {
   it("indica el estado con texto accesible", () => {
     const { rerender } = render(<StatusDot ok label="Ollama" />);
-    expect(screen.getByRole("img", { name: "Ollama: conectado" })).toBeTruthy();
+    expect(screen.getByText("Ollama: conectado")).toBeTruthy();
     rerender(<StatusDot ok={false} label="Ollama" />);
-    expect(screen.getByRole("img", { name: "Ollama: sin conexión" })).toBeTruthy();
+    expect(screen.getByText("Ollama: sin conexión")).toBeTruthy();
   });
 });

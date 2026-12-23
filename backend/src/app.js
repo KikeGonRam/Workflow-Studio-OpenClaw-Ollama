@@ -202,8 +202,8 @@ export function createApp({ config, store, fetchImpl = fetch }) {
   });
 
   app.get("/api/strategies", (req, res) => {
-    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 50, 1), 100);
-    const offset = Math.max(parseInt(req.query.offset, 10) || 0, 0);
+    const limit = Math.min(Math.max(Number.parseInt(req.query.limit, 10) || 50, 1), 100);
+    const offset = Math.max(Number.parseInt(req.query.offset, 10) || 0, 0);
     res.json({
       ok: true,
       data: store.listStrategies(limit, offset),

@@ -4,7 +4,7 @@ WORKDIR /app
 
 # Solo dependencias de ejecución. Ya no hace falta compilar nada: SQLite viene con Node.
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
+RUN npm ci --omit=dev --ignore-scripts
 
 COPY src ./src
 

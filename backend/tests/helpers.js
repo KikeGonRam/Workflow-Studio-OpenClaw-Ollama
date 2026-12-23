@@ -54,10 +54,12 @@ export async function startServer({ fetchImpl = fakeFetch(), env = {} } = {}) {
     state,
     fetchImpl,
     async request(method, path, body) {
+      // `body` puede ser un objeto (se serializa) o un texto ya armado (JSON inválido a propósito).
+      const payload = typeof body === "string" ? body : JSON.stringify(body);
       const res = await fetch(`${base}${path}`, {
         method,
         headers: body === undefined ? {} : { "Content-Type": "application/json" },
-        body: body === undefined ? undefined : typeof body === "string" ? body : JSON.stringify(body),
+        body: body === undefined ? undefined : payload,
       });
       return { status: res.status, body: await res.json() };
     },
