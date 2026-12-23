@@ -1,21 +1,30 @@
 {
   "name": "openclaw-ollama-backend",
-  "version": "1.0.0",
+  "version": "2.5.0",
+  "description": "API de Workflow Studio: genera estrategias con Ollama, las guarda en SQLite y avisa por WebSocket",
   "type": "module",
   "main": "src/index.js",
+  "private": true,
+  "license": "ISC",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "start": "node src/index.js",
-    "dev": "node --watch src/index.js"
+    "dev": "node --watch src/index.js",
+    "lint": "eslint .",
+    "test": "node --test --experimental-test-coverage --test-coverage-include=src/**/*.js --test-coverage-exclude=src/index.js --test-coverage-lines=90 --test-coverage-branches=80 --test-coverage-functions=90 tests/"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
   "dependencies": {
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
-    "sqlite3": "^5.1.6",
     "socket.io": "^4.7.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "eslint": "^9.39.4",
+    "globals": "^16.0.0",
+    "socket.io-client": "^4.7.2"
   }
 }

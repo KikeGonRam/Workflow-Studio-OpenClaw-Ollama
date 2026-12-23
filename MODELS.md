@@ -1,22 +1,22 @@
-# 🤖 Modelos Disponibles - OpenClaw Ollama Studio
+# Modelos Disponibles - OpenClaw Ollama Studio
 
 ## Modelos Instalados
 
-### 1. **Qwen 2.5 (0.5B)** - ⚡ RÁPIDO y LIGERO
+### 1. **Qwen 2.5 (0.5B)** - RÁPIDO y LIGERO
 - **Tamaño**: 370 MB
 - **Velocidad**: Muy rápida (< 2s respuesta)
 - **Memoria**: Bajo consumo
 - **Ideal para**: Pruebas rápidas, prototipado, desarrollo
 - **Configuración**: `OLLAMA_MODEL=qwen2.5:0.5b` (PREDETERMINADO)
 
-### 2. **Llama 3.2** - ⚖️ BALANCE
+### 2. **Llama 3.2** - BALANCE
 - **Tamaño**: 1.88 GB
 - **Velocidad**: Rápida (2-5s respuesta)
 - **Memoria**: Consumo moderado
 - **Ideal para**: Producción, respuestas más coherentes
 - **Configuración**: `OLLAMA_MODEL=llama3.2:latest`
 
-### 3. **Dolphin Mixtral** - 🚀 PODEROSO y FLEXIBLE
+### 3. **Dolphin Mixtral** - PODEROSO y FLEXIBLE
 - **Tamaño**: ~26 GB (descargándose...)
 - **Velocidad**: Media (5-15s respuesta)
 - **Memoria**: Alto consumo
@@ -26,7 +26,7 @@
 
 ---
 
-## 🎯 Recomendaciones de Uso
+## Recomendaciones de Uso
 
 | Caso de Uso | Modelo Recomendado | Razón |
 |---|---|---|
@@ -38,12 +38,11 @@
 
 ---
 
-## 📝 Cómo Cambiar de Modelo
+## Cómo Cambiar de Modelo
 
 ### Opción 1: Desde la UI (Settings)
 1. Abre http://localhost:3000
-2. Ve a Settings ⚙️
-3. Selecciona el modelo en "Model Selection"
+2. Ve a Settings 3. Selecciona el modelo en "Model Selection"
 4. El modelo se cambiará inmediatamente
 
 ### Opción 2: Variable de Entorno
@@ -64,7 +63,7 @@ curl -X POST http://localhost:8080/api/config/model \
 
 ---
 
-## ⚙️ Gestión de Modelos en Ollama
+## Gestión de Modelos en Ollama
 
 ### Ver modelos instalados
 ```bash
@@ -87,15 +86,15 @@ ollama rm <model-name>
 
 ---
 
-## 📊 Comparación de Performance
+## Comparación de Performance
 
 ```
 Qwen 2.5:
   Estrategia simple: ~1-2 segundos
-  
+
 Llama 3.2:
   Estrategia simple: ~3-5 segundos
-  
+
 Dolphin Mixtral:
   Estrategia simple: ~5-15 segundos
   Estrategia compleja: ~15-30 segundos
@@ -103,11 +102,11 @@ Dolphin Mixtral:
 
 ---
 
-## 🔄 Status de Descarga
+## Status de Descarga
 
-- ✅ **Qwen 2.5 (0.5B)**: Instalado y operativo
-- ✅ **Llama 3.2**: Instalado y operativo  
-- ⏳ **Dolphin Mixtral**: En descarga (puede tomar 30-60 minutos, depende de velocidad de internet)
+- **Qwen 2.5 (0.5B)**: Instalado y operativo
+- **Llama 3.2**: Instalado y operativo
+- **Dolphin Mixtral**: En descarga (puede tomar 30-60 minutos, depende de velocidad de internet)
 
 Para ver el progreso en tiempo real:
 ```bash
@@ -116,7 +115,7 @@ docker logs ollama
 
 ---
 
-## 💡 Tips
+## Tips
 
 1. **Dolphin Mixtral tomará mucho espacio**: Asegúrate de tener ~30 GB libres
 2. **Primero usa Qwen 2.5**: Para testear el sistema antes de descargar modelos grandes
@@ -125,7 +124,7 @@ docker logs ollama
 
 ---
 
-## 📚 Recursos Adicionales
+## Recursos Adicionales
 
 - [Ollama Models Library](https://ollama.ai/library)
 - [Model Comparison](https://huggingface.co/models?sort=trending)

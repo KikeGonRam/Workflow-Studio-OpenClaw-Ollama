@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Icon } from "./Icon";
 import { Line, Bar, Doughnut } from "react-chartjs-2";
 import {
   Chart as ChartJS,
@@ -136,7 +137,10 @@ export function StatsView() {
 
   return (
     <div className="stats-view">
-      <h2>📊 Estadísticas</h2>
+      <h2>
+        <Icon name="chart" />
+        Estadísticas
+      </h2>
 
       <div className="stats-grid">
         <div className="stat-card">

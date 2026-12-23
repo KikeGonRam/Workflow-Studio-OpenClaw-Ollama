@@ -2,17 +2,16 @@ FROM node:24-alpine
 
 WORKDIR /app
 
-# Install build tools for better-sqlite3
-RUN apk add --no-cache python3 make g++
-
-COPY package.json ./
-RUN npm install
+# Solo dependencias de ejecución. Ya no hace falta compilar nada: SQLite viene con Node.
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 
 COPY src ./src
 
-# Create data directory for SQLite
-RUN mkdir -p /app/data
+# Carpeta del archivo SQLite (se monta como volumen en docker-compose)
+RUN mkdir -p /app/data && chown -R node:node /app/data
+USER node
 
 EXPOSE 8080
 
-CMD ["npm", "start"]
+CMD ["node", "src/index.js"]

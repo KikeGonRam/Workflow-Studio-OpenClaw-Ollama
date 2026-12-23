@@ -2,7 +2,6 @@ import { useEffect, useState, useRef } from "react";
 import { io } from "socket.io-client";
 import jsPDF from "jspdf";
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "/api";
 const WS_URL = typeof window !== "undefined" ? window.location.origin : "";
 
 export function useWebSocket() {
@@ -46,7 +45,7 @@ export function useWebSocket() {
     }
   };
 
-  return { status, isConnected, socket: socketRef.current, emit };
+  return { status, isConnected, emit };
 }
 
 // Export strategy to PDF

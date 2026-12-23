@@ -1,8 +1,8 @@
-# 🎯 Roadmap de Mejoras Futuras
+# Roadmap de Mejoras Futuras
 
 ## Fases Propuestas
 
-### ✅ FASE 1: MVP Actual (COMPLETADO)
+### FASE 1: MVP Actual (COMPLETADO)
 - [x] Generador de estrategias con IA local (Ollama)
 - [x] Multi-modelo selector
 - [x] Historial persistente
@@ -12,12 +12,12 @@
 - [x] WebSocket en tiempo real
 - [x] Interfaz responsive
 
-**Modelos Activos:** Qwen 2.5, Llama 3.2  
+**Modelos Activos:** Qwen 2.5, Llama 3.2
 **Descargándose:** Dolphin Mixtral (~26GB)
 
 ---
 
-## 🚀 FASE 2: Automatización Inteligente (Siguiente Etapa)
+## FASE 2: Automatización Inteligente (Siguiente Etapa)
 
 ### 2.1 - Sistema de Tareas Automáticas
 ```
@@ -50,7 +50,7 @@
 
 ---
 
-## 🔗 FASE 3: Integraciones Externas
+## FASE 3: Integraciones Externas
 
 ### 3.1 - VSCode Extension
 ```
@@ -79,7 +79,7 @@
 
 ---
 
-## 📊 FASE 4: Analytics & Observability
+## FASE 4: Analytics & Observability
 
 ### 4.1 - Tracking Avanzado
 ```
@@ -107,7 +107,7 @@
 
 ---
 
-## 🔐 FASE 5: Seguridad & Escalabilidad
+## FASE 5: Seguridad & Escalabilidad
 
 ### 5.1 - Autenticación & Autorización
 ```
@@ -135,7 +135,7 @@
 
 ---
 
-## 🎨 FASE 6: UX/UI Avanzada
+## FASE 6: UX/UI Avanzada
 
 ### 6.1 - Mejoras UI
 ```
@@ -163,7 +163,7 @@
 
 ---
 
-## 💡 Ideas de Corto Plazo (Sin Dependencias)
+## Ideas de Corto Plazo (Sin Dependencias)
 
 1. **Mejora de Prompts** (Inmediato)
    - Crear librería de prompts reutilizables
@@ -192,7 +192,7 @@
 
 ---
 
-## 📈 Métricas de Éxito
+## Métricas de Éxito
 
 - [ ] > 100 estrategias generadas
 - [ ] Tiempo de respuesta < 2s (qwen) / < 5s (llama)
@@ -202,7 +202,7 @@
 
 ---
 
-## 🛠️ Tech Debt & Optimizaciones
+## Tech Debt & Optimizaciones
 
 ```javascript
 // Pendientes técnicos:
@@ -218,7 +218,7 @@
 
 ---
 
-## 🎓 Learning & Experimentation
+## Learning & Experimentation
 
 - [ ] Probar nuevos modelos Ollama (Mistral, Neural Chat, etc.)
 - [ ] Experimentos con fine-tuning de modelos
@@ -228,7 +228,7 @@
 
 ---
 
-## ✨ Visión Final
+## Visión Final
 
 **OpenClaw Workflow Studio v3.0** será la plataforma definitiva para:
 - Generar estrategias de negocio con IA local
