@@ -1,6 +1,6 @@
 import { createApp } from "../src/app.js";
-import { loadConfig } from "../src/config.js";
-import { createStore } from "../src/database.js";
+import { loadConfig } from "../src/config/index.js";
+import { createStore } from "../src/repositories/strategies.js";
 
 /** Respuesta JSON como la devolvería `fetch`. */
 export function jsonResponse(body, status = 200) {

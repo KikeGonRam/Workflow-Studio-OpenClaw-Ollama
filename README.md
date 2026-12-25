@@ -1,165 +1,88 @@
-# Workflow Studio: OpenClaw + Ollama
+# Workflow Studio
+
+Aplicación web que genera propuestas de estrategia de negocio con un modelo de lenguaje que corre en tu propio equipo, mediante Ollama. Guarda el historial, muestra estadísticas y exporta los resultados.
 
 [![CI](https://github.com/KikeGonRam/Workflow-Studio-OpenClaw-Ollama/actions/workflows/ci.yml/badge.svg)](https://github.com/KikeGonRam/Workflow-Studio-OpenClaw-Ollama/actions/workflows/ci.yml)
 ![Node](https://img.shields.io/badge/Node-24-339933?logo=nodedotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-![Ollama](https://img.shields.io/badge/IA%20local-Ollama-000000)
 
-Aplicación web para generar propuestas de estrategia de negocio con un modelo de lenguaje que corre
-**en tu propio equipo** (Ollama), guardar el historial, ver estadísticas y exportar los resultados.
-Muestra además el estado de un panel de OpenClaw si lo tienes levantado.
+[Documentación](docs/README.md) · [Arquitectura](docs/referencia/ARQUITECTURA.md) · [API](docs/referencia/API.md) · [Contribuir](CONTRIBUTING.md) · [Seguridad](SECURITY.md)
 
-![Panel principal](docs/capturas/01-panel.png)
+![Panel con el estado de las integraciones](docs/assets/capturas/estudio/01-panel.png)
 
-## Qué hace
+## Funcionalidades
 
-- Genera una propuesta (diagnóstico, arquitectura, roadmap 30-60-90, automatizaciones, riesgos y
-  próximos pasos) a partir de un reto, una audiencia y un tono.
-- Permite elegir el modelo de Ollama desde la interfaz, sin reiniciar nada.
-- Guarda cada propuesta en SQLite y las muestra en un historial paginado con búsqueda.
-- Exporta una propuesta a PDF o JSON, o la copia al portapapeles.
-- Muestra gráficos de uso (últimos 30 días, por audiencia y por tono).
-- Informa del estado **real** de Ollama y OpenClaw, y lo actualiza por WebSocket.
-- Tiene seis temas de color y modo claro/oscuro.
-
-## Capturas
-
-| Propuesta generada | Historial |
-| --- | --- |
-| ![Propuesta generada](docs/capturas/02-estrategia-generada.png) | ![Historial](docs/capturas/03-historial.png) |
-
-| Estadísticas | Configuración |
-| --- | --- |
-| ![Estadísticas](docs/capturas/04-estadisticas.png) | ![Configuración](docs/capturas/05-configuracion.png) |
-
-Tema claro: [docs/capturas/06-tema-claro.png](docs/capturas/06-tema-claro.png).
-
-Las capturas se tomaron con el backend real y un Ollama simulado, así que el texto de la propuesta es
-de ejemplo.
+- Propuesta con diagnóstico, arquitectura, plan de 30-60-90 días, riesgos y próximos pasos.
+- Cambio de modelo de Ollama desde la interfaz, sin reiniciar.
+- Historial paginado con búsqueda, exportación a PDF o JSON y copia al portapapeles.
+- Gráficas de uso por día, audiencia y tono.
+- Estado real de Ollama y OpenClaw por WebSocket, y seis temas de color.
 
 ## Arquitectura
 
-```text
-Navegador ──► nginx :3000 ──► /api/*        ──► Express :8080 ──► SQLite (volumen)
-                         └──► /socket.io/*  ──► Socket.IO ───────► Ollama (/api/tags, /api/chat)
-                                                                └─► OpenClaw (estado)
+```mermaid
+flowchart LR
+  persona([<b>Navegador</b>])
+  subgraph compose [Docker Compose]
+    nginx[<b>nginx</b><br/>interfaz y proxy]
+    api[<b>API Express</b><br/>reglas y Socket.IO]
+    db[(<b>SQLite</b><br/>historial)]
+  end
+  ollama[<b>Ollama</b><br/>modelo local]
+  persona --> nginx
+  nginx -->|/api y /socket.io| api
+  api --> db
+  api -->|genera| ollama
+
+  classDef grupo fill:none,stroke:#8c959f,stroke-dasharray:4 4
+  classDef cliente fill:#0969da,stroke:#0a3069,color:#fff,rx:8,ry:8
+  classDef entrada fill:#8250df,stroke:#512a97,color:#fff,rx:8,ry:8
+  classDef logica fill:#1a7f37,stroke:#0f5323,color:#fff,rx:8,ry:8
+  classDef dato fill:#bc4c00,stroke:#762c00,color:#fff,rx:8,ry:8
+  classDef externo fill:#57606a,stroke:#32383f,color:#fff,rx:8,ry:8
+  class persona cliente
+  class nginx entrada
+  class api logica
+  class db dato
+  class ollama externo
+  class compose grupo
 ```
 
-| Carpeta | Contenido |
+| Componente | Tecnología |
 | --- | --- |
-| `backend/src/config.js` | Lee la configuración desde variables de entorno |
-| `backend/src/database.js` | Almacén de estrategias sobre `node:sqlite` (sin dependencias nativas) |
-| `backend/src/app.js` | Rutas REST, validación y eventos Socket.IO |
-| `backend/src/index.js` | Punto de entrada y cierre ordenado |
-| `frontend/src/` | Interfaz React (ver [frontend/README.md](frontend/README.md)) |
-| `frontend/nginx.conf` | Sirve el frontend y reenvía `/api/` y `/socket.io/` |
+| Interfaz | React 19, Vite, Chart.js y jsPDF, servida por nginx |
+| API | Node.js 24, Express 5 y Socket.IO |
+| Datos | SQLite con el módulo integrado de Node |
 
-## Requisitos
+## Inicio rápido
 
-- Docker Desktop (o Docker Engine con Compose).
-- [Ollama](https://ollama.com) corriendo en el equipo con al menos un modelo, por ejemplo:
+Requisitos: Docker con Compose y [Ollama](https://ollama.com) en marcha.
 
-  ```bash
-  ollama pull qwen2.5:0.5b
-  ```
-
-- OpenClaw es opcional: solo se usa para mostrar su estado.
-
-## Ejecutar con Docker
-
-```powershell
-Copy-Item .env.example .env
+```bash
+ollama pull qwen2.5:0.5b
 docker compose up --build -d
 ```
 
-- Aplicación: <http://localhost:3000>
-- Salud de la API: <http://localhost:8080/api/health>
+Abre <http://localhost:3000>. La [guía de instalación](docs/manual/INSTALACION.md) explica las variables y el desarrollo sin Docker.
 
-Los puertos se publican solo en `127.0.0.1` porque la API no tiene autenticación (ver
-[SECURITY.md](SECURITY.md)). Para detener todo: `docker compose down`.
+## Vista previa
 
-## Desarrollo local
-
-Necesitas Node 24 o superior.
-
-```bash
-# Terminal 1: API (http://localhost:8080)
-cd backend && npm ci && npm run dev
-
-# Terminal 2: interfaz (http://localhost:5173, con proxy a la API)
-cd frontend && npm ci && npm run dev
-```
-
-Si Ollama corre en tu máquina fuera de Docker, define `OLLAMA_BASE_URL=http://127.0.0.1:11434` al
-arrancar el backend.
-
-### Variables de entorno
-
-| Variable | Por defecto | Descripción |
-| --- | --- | --- |
-| `OLLAMA_BASE_URL` | `http://host.docker.internal:11434` | Dirección de Ollama |
-| `OLLAMA_MODEL` | `qwen2.5:0.5b` | Modelo inicial |
-| `OPENCLAW_DASHBOARD_URL` | `http://host.docker.internal:18789` | Panel de OpenClaw (opcional) |
-| `CORS_ORIGIN` | `*` | Origen permitido para CORS y WebSocket |
-| `GENERATE_TIMEOUT_MS` | `120000` | Tiempo máximo de espera al generar |
-| `PORT` | `8080` | Puerto de la API |
-| `DB_PATH` | `backend/data/strategies.db` | Archivo SQLite |
-
-## API
-
-Todas las respuestas son JSON con la forma `{ "ok": true, "data": ... }` o
-`{ "ok": false, "error": "..." }`.
-
-| Método y ruta | Descripción |
+| Historial | Estadísticas |
 | --- | --- |
-| `GET /api/health` | Estado del servicio y modelo actual |
-| `GET /api/models` | Modelos instalados en Ollama y modelo actual |
-| `POST /api/config/model` | Cambia el modelo (debe estar instalado); body `{ "model": "llama3.2:latest" }` |
-| `GET /api/integrations/status` | Estado real de Ollama y OpenClaw |
-| `POST /api/ai/strategy` | Genera y guarda una estrategia |
-| `GET /api/strategies?limit&offset` | Lista paginada (límite máximo 100) |
-| `GET /api/strategies/:id` | Una estrategia |
-| `DELETE /api/strategies/:id` | Borra una estrategia |
-| `GET /api/stats` | Totales, reparto por audiencia y tono, y tendencia de 30 días |
+| ![Historial de propuestas](docs/assets/capturas/estudio/03-historial.png) | ![Gráficas de uso](docs/assets/capturas/estudio/04-estadisticas.png) |
 
-Ejemplo:
+## Pruebas
 
-```bash
-curl -X POST http://localhost:8080/api/ai/strategy \
-  -H "Content-Type: application/json" \
-  -d '{"challenge":"Quiero crecer mi negocio digital","audience":"fundadores","tone":"ejecutivo"}'
-```
+| Nivel | Comando | Qué comprueba |
+| --- | --- | --- |
+| UT, SIT y UAT | `npm test` en `backend` | Validación, almacén, rutas, eventos y recorrido completo |
+| UT y SIT | `npm test` en `frontend` | Pantallas, temas, exportación y errores de la API |
 
-Validación: `challenge` de 10 a 2000 caracteres; `audience` y `tone` de hasta 100; `model` solo con
-letras, números y `. _ : / -`.
+## Documentación
 
-Eventos Socket.IO: `status:update`, `model:changed`, `strategy:generating`, `strategy:generated`,
-`strategy:error` y `strategy:deleted`.
-
-## Pruebas y calidad
-
-```bash
-cd backend  && npm run lint && npm test   # node:test con cobertura mínima 90 % líneas
-cd frontend && npm run lint && npm test   # Vitest + Testing Library
-```
-
-- El backend se prueba con un Ollama simulado inyectado, base de datos en memoria y clientes
-  Socket.IO reales: no hace falta Ollama ni Docker.
-- La CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) ejecuta lint, pruebas, compilación y
-  `npm audit` de ambos paquetes, y después levanta `docker compose` para comprobar que la API y
-  Socket.IO responden a través de nginx.
-- Dependabot revisa dependencias, imágenes Docker y acciones cada semana.
-
-## Documentación adicional
-
-- [MODELS.md](MODELS.md): comparación de modelos de Ollama.
-- [MODEL-SELECTOR-GUIDE.md](MODEL-SELECTOR-GUIDE.md): guía del selector de modelos.
-- [ROADMAP.md](ROADMAP.md): ideas de evolución.
-- [SECURITY.md](SECURITY.md): alcance y cómo reportar vulnerabilidades.
-
-## Limitaciones conocidas
-
-- Sin autenticación: pensado para uso local.
-- La búsqueda del historial filtra solo la página que se está viendo, no todo el historial.
-- Los textos de la interfaz están únicamente en español.
+| Necesidad | Guía |
+| --- | --- |
+| Instalar y configurar | [Instalación](docs/manual/INSTALACION.md) |
+| Usar cada pantalla | [Uso](docs/manual/USO.md) |
+| Elegir un modelo | [Modelos](docs/manual/MODELOS.md) |
+| Evidencia y límites de las pruebas | [Pruebas](docs/referencia/PRUEBAS.md) |

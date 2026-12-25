@@ -14,11 +14,12 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    setupFiles: ['./src/test-setup.js'],
+    setupFiles: ['./tests/setup.js'],
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{js,jsx}'],
-      exclude: ['src/main.jsx', 'src/test-setup.js', 'src/**/*.test.{js,jsx}'],
+      exclude: ['src/main.jsx'],
+      thresholds: { statements: 85, branches: 80, functions: 85, lines: 85 },
       reporter: ['text-summary', 'text'],
     },
   },

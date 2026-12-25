@@ -1,0 +1,9 @@
+/* El orden importa: cada archivo puede matizar a los anteriores. */
+@import "./base.css";
+@import "./layout.css";
+@import "./cards.css";
+@import "./history.css";
+@import "./stats.css";
+@import "./settings.css";
+@import "./controls.css";
+@import "./feedback.css";

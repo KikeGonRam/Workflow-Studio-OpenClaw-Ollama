@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 import { createApp } from "./app.js";
-import { loadConfig } from "./config.js";
-import { createStore } from "./database.js";
+import { loadConfig } from "./config/index.js";
+import { createStore } from "./repositories/strategies.js";
 
 // Punto de entrada: lee la configuración, abre la base de datos y levanta el servidor.
 dotenv.config();
