@@ -1,0 +1,81 @@
+/** Paletas de la interfaz. Cada clave es una variable CSS de `styles/base.css`. */
+export const THEMES = {
+  dark: {
+    name: "Oscuro",
+    colors: {
+      "--bg-primary": "#030712",
+      "--bg-secondary": "#111827",
+      "--bg-tertiary": "#0b1220",
+      "--text-primary": "#e5e7eb",
+      "--text-secondary": "#cbd5e1",
+      "--text-muted": "#9ca3af",
+      "--accent": "#2563eb",
+      "--accent-light": "#89a5ff",
+    },
+  },
+  light: {
+    name: "Claro",
+    colors: {
+      "--bg-primary": "#f8fafc",
+      "--bg-secondary": "#f1f5f9",
+      "--bg-tertiary": "#ffffff",
+      "--text-primary": "#1e293b",
+      "--text-secondary": "#475569",
+      "--text-muted": "#64748b",
+      "--accent": "#2563eb",
+      "--accent-light": "#3b82f6",
+    },
+  },
+  ocean: {
+    name: "Océano",
+    colors: {
+      "--bg-primary": "#0f172a",
+      "--bg-secondary": "#1e293b",
+      "--bg-tertiary": "#334155",
+      "--text-primary": "#e0f2fe",
+      "--text-secondary": "#bae6fd",
+      "--text-muted": "#7dd3fc",
+      "--accent": "#0284c7",
+      "--accent-light": "#06b6d4",
+    },
+  },
+  forest: {
+    name: "Bosque",
+    colors: {
+      "--bg-primary": "#0d2818",
+      "--bg-secondary": "#16a34a",
+      "--bg-tertiary": "#22c55e",
+      "--text-primary": "#dcfce7",
+      "--text-secondary": "#b7e4c7",
+      "--text-muted": "#86efac",
+      "--accent": "#15803d",
+      "--accent-light": "#22c55e",
+    },
+  },
+  sunset: {
+    name: "Atardecer",
+    colors: {
+      "--bg-primary": "#3d1a1a",
+      "--bg-secondary": "#7c2d12",
+      "--bg-tertiary": "#b45309",
+      "--text-primary": "#fed7aa",
+      "--text-secondary": "#fdba74",
+      "--text-muted": "#fca5a5",
+      "--accent": "#ea580c",
+      "--accent-light": "#fb923c",
+    },
+  },
+  neon: {
+    name: "Neón",
+    colors: {
+      "--bg-primary": "#0a0e27",
+      "--bg-secondary": "#1d1b4b",
+      "--bg-tertiary": "#312e81",
+      "--text-primary": "#e0e7ff",
+      "--text-secondary": "#c7d2fe",
+      "--text-muted": "#a5b4fc",
+      "--accent": "#8b5cf6",
+      "--accent-light": "#c084fc",
+    },
+  },
+};

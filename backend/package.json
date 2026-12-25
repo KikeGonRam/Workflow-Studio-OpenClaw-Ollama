@@ -13,7 +13,7 @@
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
     "lint": "eslint .",
-    "test": "node --test --experimental-test-coverage --test-coverage-include=src/**/*.js --test-coverage-exclude=src/index.js --test-coverage-lines=90 --test-coverage-branches=80 --test-coverage-functions=90 \"tests/*.test.js\""
+    "test": "node --test --experimental-test-coverage --test-coverage-include=src/**/*.js --test-coverage-exclude=src/index.js --test-coverage-lines=90 --test-coverage-branches=80 --test-coverage-functions=90 \"tests/**/*.test.js\""
   },
   "dependencies": {
     "cors": "^2.8.6",
